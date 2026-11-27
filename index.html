@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#24513a">
 <title>Plan 21 Días</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
@@ -21,7 +22,7 @@ h1,h2,h3{font-family:Outfit,system-ui,sans-serif;line-height:1.05;text-wrap:bala
 h1{font-size:clamp(32px,5vw,48px);font-weight:800}h2{font-size:clamp(24px,3vw,32px)}h3{font-size:19px}
 .top{background:var(--gf);color:#fff;padding:22px max(5vw,16px) 0}
 .top p{margin:0 0 14px;color:#d7ead9;max-width:62ch}
-nav{display:flex;gap:4px;overflow-x:auto;padding-bottom:0}
+nav{display:flex;gap:4px;overflow-x:auto;padding:0 max(5vw,16px);background:var(--gf);position:sticky;top:0;z-index:5}html{scroll-padding-top:60px}
 nav a{flex:none;color:#e6f5c8;text-decoration:none;padding:12px 14px;border-radius:12px 12px 0 0;font-weight:600;min-height:44px}
 nav a[aria-current]{background:var(--bg);color:var(--ink)}
 main{max-width:1240px;margin:0 auto;padding:clamp(20px,3vw,40px) max(5vw,16px) 60px}
@@ -35,7 +36,7 @@ section{display:none}section.on{display:block}
 .day small{position:absolute;bottom:6px;left:0;right:0;font:600 11px Figtree,sans-serif;color:var(--mut)}
 .day.done{background:var(--g);color:var(--bg);border-color:var(--g)}.day.done small{color:inherit;opacity:.8}
 .day.sel{outline:3px solid var(--acc);outline-offset:2px}
-.wk{font:600 13px Figtree;color:var(--mut);margin:0 0 -8px}
+.wk{font:600 13px Figtree,sans-serif;color:var(--mut);margin:0 0 -8px}
 .check{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line);cursor:pointer}
 .check input{width:24px;height:24px;accent-color:var(--g);flex:none;margin:2px 0 0}
 .bar{height:12px;background:var(--line);border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:var(--acc);border-radius:99px;transition:width .4s}
@@ -68,8 +69,8 @@ table{width:100%;border-collapse:collapse}td,th{padding:8px;border-bottom:1px so
 <header class="top">
 <h1>Plan 21 Días</h1>
 <p>Hábitos, recetas y seguimiento para bajar de peso y mejorar tu glucosa de forma segura. Sin promesas mágicas: resultados que se sostienen.</p>
-<nav id="nav"></nav>
 </header>
+<nav id="nav"></nav>
 <main>
 <section id="gustos">
 <h2>Tus gustos</h2>
