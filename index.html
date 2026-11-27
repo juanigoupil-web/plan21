@@ -1,0 +1,439 @@
+}+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+i9<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Plan 21 Días</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: cálida, directa, honesta; una compañera de cocina, no un vendedor
+   IDEA: el cuaderno de la heladera: un calendario de 21 casillas con imanes y recetas
+   PICTURE: la grilla de 21 días como protagonista, con el día de hoy encendido
+   COLOUR and TYPE: verde hoja #24513a dominante, lima pálida de apoyo, mandarina #ff7a3d como acento; Outfit + Figtree
+   LAYOUT: barra de secciones arriba, vista activa en una columna amplia, tarjetas de receta en grilla
+*/
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1a14);--ink:light-dark(#14231a,#e9f1e6);--mut:light-dark(#566b5d,#a6b8aa);--g:light-dark(#24513a,#7fc59a);--gf:light-dark(#24513a,#163a28);--lime:light-dark(#eef5dc,#1a2b20);--acc:#ff7a3d;--line:light-dark(#dbe5d6,#2a3d31);--card:light-dark(#fff,#142219)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Outfit,system-ui,sans-serif;line-height:1.05;text-wrap:balance;margin:0 0 .4em}
+h1{font-size:clamp(32px,5vw,48px);font-weight:800}h2{font-size:clamp(24px,3vw,32px)}h3{font-size:19px}
+.top{background:var(--gf);color:#fff;padding:22px max(5vw,16px) 0}
+.top p{margin:0 0 14px;color:#d7ead9;max-width:62ch}
+nav{display:flex;gap:4px;overflow-x:auto;padding-bottom:0}
+nav a{flex:none;color:#e6f5c8;text-decoration:none;padding:12px 14px;border-radius:12px 12px 0 0;font-weight:600;min-height:44px}
+nav a[aria-current]{background:var(--bg);color:var(--ink)}
+main{max-width:1240px;margin:0 auto;padding:clamp(20px,3vw,40px) max(5vw,16px) 60px}
+section{display:none}section.on{display:block}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.lime{background:var(--lime);border-color:transparent}
+.mut{color:var(--mut)}.small{font-size:14px}
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin:16px 0 22px}
+.day{aspect-ratio:1;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);font:700 18px Outfit,sans-serif;cursor:pointer;position:relative;display:grid;place-items:center;padding:0}
+.day small{position:absolute;bottom:6px;left:0;right:0;font:600 11px Figtree,sans-serif;color:var(--mut)}
+.day.done{background:var(--g);color:var(--bg);border-color:var(--g)}.day.done small{color:inherit;opacity:.8}
+.day.sel{outline:3px solid var(--acc);outline-offset:2px}
+.wk{font:600 13px Figtree;color:var(--mut);margin:0 0 -8px}
+.check{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line);cursor:pointer}
+.check input{width:24px;height:24px;accent-color:var(--g);flex:none;margin:2px 0 0}
+.bar{height:12px;background:var(--line);border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:var(--acc);border-radius:99px;transition:width .4s}
+button,.btn{font:600 16px Figtree,sans-serif;min-height:44px;padding:10px 18px;border-radius:12px;border:0;background:var(--g);color:var(--bg);cursor:pointer}
+button.ghost{background:transparent;color:var(--g);border:1.5px solid var(--g)}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+label{display:block;font-weight:600;font-size:14px;margin-bottom:10px}
+input,select{display:block;width:100%;font:16px Figtree,sans-serif;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);min-height:44px;margin-top:4px}
+.form{display:grid;gap:4px 14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,160px),1fr))}
+.big{font:800 clamp(36px,6vw,56px)/1 Outfit,sans-serif;color:var(--g)}
+.stats{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,180px),1fr));margin:16px 0}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:2px 10px;border-radius:99px;background:var(--lime);color:var(--g);margin-right:6px}
+.card ul{padding-left:20px;margin:8px 0}.card details{margin-top:8px}summary{cursor:pointer;font-weight:600;color:var(--g);min-height:32px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 16px}
+.filters button{background:var(--lime);color:var(--g)}.filters button[aria-pressed=true]{background:var(--g);color:var(--bg)}
+.fig{position:relative;min-height:300px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+table{width:100%;border-collapse:collapse}td,th{padding:8px;border-bottom:1px solid var(--line);text-align:left}td.n{text-align:right;white-space:nowrap}
+.warn{border-left:0;background:light-dark(#fff1ea,#2a1a12);border-color:transparent}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.water{display:flex;gap:6px;flex-wrap:wrap}.water button{width:44px;padding:0;background:var(--lime);color:var(--g);font-size:13px}.water button.f{background:#3d8fd1;color:#fff}
+.wiz{max-width:720px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.chip{background:var(--lime);color:var(--g);border:1.5px solid transparent}.chip[aria-pressed=true]{background:var(--g);color:var(--bg)}
+.dots{display:flex;gap:6px}.dots i{width:22px;height:6px;border-radius:9px;background:var(--line)}.dots i.on{background:var(--acc)}
+@media(max-width:600px){.days{gap:5px}.day{font-size:15px;border-radius:10px}.day small{display:none}}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+</head>
+<body>
+<header class="top">
+<h1>Plan 21 Días</h1>
+<p>Hábitos, recetas y seguimiento para bajar de peso y mejorar tu glucosa de forma segura. Sin promesas mágicas: resultados que se sostienen.</p>
+<nav id="nav"></nav>
+</header>
+<main>
+<section id="gustos">
+<h2>Tus gustos</h2>
+<p class="mut">Contanos qué te gusta comer y armamos tu menú, tus recetas y tus batidos a medida. Podés cambiarlo cuando quieras.</p>
+<div class="card wiz">
+<div class="row" style="justify-content:space-between"><span class="mut small" id="gStep"></span><span class="dots" id="gDots"></span></div>
+<h3 id="gQ" style="font-size:24px;margin-top:14px"></h3><p class="mut" id="gH"></p>
+<div class="chips" id="gO"></div>
+<div class="row" style="justify-content:space-between;margin-top:22px"><button class="ghost" id="gPrev">Anterior</button><button id="gNext">Siguiente</button></div>
+</div>
+</section>
+
+<section id="hoy">
+<div class="row" style="justify-content:space-between"><h2 id="dTitle">Día 1</h2><span class="tag" id="dWeek"></span></div>
+<p class="wk">Tus 21 días. Tocá un día para verlo.</p>
+<div class="days" id="days"></div>
+<div class="grid">
+<div class="card"><h3>Hábitos de hoy</h3><div class="bar"><i id="dBar"></i></div><p class="mut small" id="dPct"></p><div id="dChecks"></div></div>
+<div class="card lime"><h3 id="fTitle"></h3><p id="fTip"></p><h3 style="margin-top:14px">Movimiento</h3><p id="fMove"></p></div>
+<div class="card"><h3>Agua</h3><p class="mut small">Cada vaso son 250 ml. Meta: 8 vasos.</p><div class="water" id="water"></div><h3 style="margin-top:16px">Menú sugerido</h3><div id="menu"></div></div>
+</div>
+</section>
+
+<section id="perfil">
+<h2>Tu meta real</h2>
+<p class="mut">Calculamos tus calorías con la fórmula de Mifflin-St Jeor. El ritmo intenso combina un déficit del 30%, 10.000 pasos por día y fuerza, sin bajar del piso de calorías que te protege el músculo.</p>
+<div class="card"><form id="pf" class="form">
+<label>Sexo<select id="sx"><option value="f">Mujer</option><option value="m">Hombre</option></select></label>
+<label>Edad<input id="age" type="number" min="18" max="90" value="47"></label>
+<label>Altura (cm)<input id="ht" type="number" min="130" max="210" value="162"></label>
+<label>Peso (kg)<input id="wt" type="number" min="35" max="250" step="0.1" value="78"></label>
+<label>Actividad<select id="act"><option value="1.2">Sedentaria</option><option value="1.375" selected>Ligera (1-3 días)</option><option value="1.55">Moderada (3-5 días)</option><option value="1.725">Alta (6-7 días)</option></select></label>
+<label>Ritmo<select id="mode"><option value="i" selected>Intenso</option><option value="m">Moderado</option></select></label>
+</form></div>
+<div class="stats" id="stats"></div>
+<div class="card warn" id="cmp"></div>
+</section>
+
+<section id="recetas">
+<h2>Recetas del plan</h2>
+<p class="mut">Comidas de bajo índice glucémico: proteína, fibra y verduras en cada plato. Tocá “Agregar a compras” para armar tu lista.</p>
+<div class="filters" id="rf"></div><p class="mut small" id="rCount"></p><div class="grid" id="rl"></div>
+</section>
+
+<section id="batidos">
+<h2>Batidos</h2>
+<p class="mut">Mejor con proteína (yogur, leche o semillas) y fruta entera, no jugo. Un batido solo de fruta sube la glucosa rápido.</p>
+<div class="filters" id="bf"></div><div class="grid" id="bl"></div>
+</section>
+
+<section id="postres">
+<h2>Postres</h2>
+<p class="mut">Ningún postre “acelera el metabolismo”, pero estos tienen menos azúcar y más fibra, así que podés darte un gusto sin descontrolarte.</p>
+<div class="grid" id="pl"></div>
+</section>
+
+<section id="progreso">
+<h2>Tu progreso</h2>
+<div class="card"><form id="lf" class="form">
+<label>Fecha<input id="ld" type="date"></label>
+<label>Peso (kg)<input id="lw" type="number" step="0.1" min="35" max="250"></label>
+<label>Cintura (cm)<input id="lc" type="number" step="0.5" min="40" max="200"></label>
+<label>&nbsp;<button type="submit" style="width:100%">Guardar</button></label>
+</form></div>
+<div class="stats" id="pst"></div>
+<div class="card"><div class="fig" id="fig"><svg id="ch" role="img" aria-label="Evolución del peso"></svg></div></div>
+<div class="card" style="margin-top:14px"><table><thead><tr><th>Fecha</th><th>Peso</th><th>Cintura</th><th></th></tr></thead><tbody id="lt"></tbody></table></div>
+</section>
+
+<section id="compras">
+<h2>Lista de compras</h2>
+<p class="mut" id="cEmpty">Todavía no agregaste recetas. Andá a Recetas, Batidos o Postres y tocá “Agregar a compras”.</p>
+<div class="grid"><div class="card"><h3>Recetas elegidas</h3><div id="cSel"></div></div><div class="card"><h3>Ingredientes</h3><div id="cList"></div><div class="row" style="margin-top:12px"><button id="cCopy">Copiar lista</button><button class="ghost" id="cClr">Vaciar</button></div></div></div>
+</section>
+
+<section id="tips">
+<h2>Consejos que sí funcionan</h2>
+<div class="grid" id="tl"></div>
+<div class="card warn" style="margin-top:14px"><h3>Antes de empezar</h3><p>Si tenés diabetes, prediabetes, tomás metformina, insulina u otra medicación, o estás embarazada, consultá con tu médico: al cambiar la alimentación puede hacer falta ajustar las dosis. Esta app es educativa y no reemplaza una consulta.</p></div>
+</section>
+</main>
+
+<script>
+{
+const S=k=>{try{return JSON.parse(localStorage.getItem('p21_'+k))}catch(e){return null}};
+const W=(k,v)=>{try{localStorage.setItem('p21_'+k,JSON.stringify(v))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+
+const views=[['gustos','Gustos'],['hoy','Hoy'],['perfil','Mi meta'],['recetas','Recetas'],['batidos','Batidos'],['postres','Postres'],['progreso','Progreso'],['compras','Compras'],['tips','Consejos']];
+$('nav').innerHTML=views.map(([h,t])=>`<a href="#${h}">${t}</a>`).join('');
+const route=()=>{const h=(location.hash||(S('gok')?'#hoy':'#gustos')).slice(1);const v=views.some(x=>x[0]==h)?h:'hoy';
+ views.forEach(([x])=>$(x).classList.toggle('on',x==v));
+ document.querySelectorAll('nav a').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')=='#'+v));
+ if(v=='progreso')drawChart();};
+addEventListener('hashchange',route);
+
+const HAB=[['agua','Tomar 8 vasos de agua',1],['azuc','Cero bebidas azucaradas ni jugos',1],['verd','Medio plato de verduras en almuerzo y cena',1],['sueno','Dormir 7 horas o más',1],['prot','Proteína en cada comida (huevo, yogur, carne, legumbres)',8],['camina','Caminar 10 minutos después de la comida más grande',8],['cena','Cenar al menos 3 horas antes de acostarte',15],['ultra','Nada de ultraprocesados (galletitas, snacks, embutidos)',15]];
+const WK=['Semana 1 · Desinflamar','Semana 2 · Proteína y movimiento','Semana 3 · Fuerza y consolidación'];
+const D=[
+['Empezá por el agua','Tené una botella a la vista. Muchas veces el “hambre” de la tarde es sed.','Caminata de 20 minutos a ritmo cómodo.'],
+['Chau, bebidas dulces','Gaseosas, jugos y aguas saborizadas son la fuente más fácil de recortar azúcar. Cambialas por agua con limón o soda.','Caminata de 20 minutos.'],
+['El plato ideal','Mitad verduras, un cuarto proteína, un cuarto almidón (arroz integral, papa, legumbres).','Movilidad suave: 10 minutos de estiramientos.'],
+['Ordená el plato','Comer primero las verduras, después la proteína y al final los hidratos ayuda a que la glucosa suba menos.','Caminata de 25 minutos.'],
+['La sal y la hinchazón','Bajar fiambres, quesos duros y snacks reduce la retención de líquido de los primeros días.','Caminata de 25 minutos.'],
+['Dormí mejor','Dormir poco aumenta el apetito al día siguiente. Pantallas afuera 30 minutos antes de dormir.','Descanso activo: paseo tranquilo.'],
+['Primer balance','Pesate en ayunas y medí tu cintura. Anotalo en Progreso: es tu punto de partida real.','Caminata de 30 minutos.'],
+['Proteína en el desayuno','Un desayuno con huevo o yogur te deja satisfecha hasta el almuerzo.','Fuerza: 2 vueltas de 10 sentadillas a una silla y 10 flexiones contra la pared.'],
+['Caminá después de comer','Diez minutos de caminata tras la comida más grande bajan el pico de glucosa.','Caminata de 30 minutos.'],
+['Legumbres, tus aliadas','Lentejas y garbanzos tienen proteína y fibra a bajo costo.','Fuerza: 3 vueltas de sentadillas, flexiones contra la pared y puente de glúteos.'],
+['Hambre real o emocional','Antes de picar, esperá 10 minutos y tomá un vaso de agua. Si el hambre sigue, comé algo con proteína.','Caminata de 30 minutos.'],
+['Cociná de más','Prepará doble porción en la cena y llevá el resto al almuerzo. Menos tentaciones.','Fuerza: 3 vueltas + 20 segundos de plancha con rodillas apoyadas.'],
+['Fines de semana','No hace falta ser perfecta: con cumplir 80% de los hábitos alcanza.','Paseo largo o bicicleta, 40 minutos.'],
+['Segundo balance','Mirá tu promedio de peso de la semana, no el número de un día.','Descanso activo.'],
+['Fuerza, tu prioridad','Después de los 40 se pierde músculo cada año. Entrenar fuerza lo frena y mejora cómo usás la glucosa.','Fuerza: 3 vueltas de sentadillas, zancadas, remo con botellas y plancha.'],
+['Cenas livianas','Cenar temprano y liviano mejora el sueño y la glucosa de la mañana.','Caminata de 35 minutos.'],
+['Alcohol','Aporta calorías y abre el apetito. Si tomás, máximo una copa y con comida.','Fuerza: igual que el día 15, sumá una vuelta.'],
+['Leé etiquetas','Si el azúcar aparece entre los tres primeros ingredientes, dejalo en la góndola.','Caminata de 35 minutos con tramos rápidos.'],
+['Snacks inteligentes','Fruta con un puñado de nueces, yogur natural o zanahoria con hummus.','Fuerza: 4 vueltas del circuito.'],
+['Planificá la semana 4','Elegí qué tres hábitos vas a mantener sí o sí. Lo que sostenés es lo que funciona.','Caminata de 40 minutos.'],
+['Balance final','Pesate, medí tu cintura y compará con el día 7. Mirá también cómo dormís y cómo te sentís.','Celebralo con una caminata larga en un lugar lindo.']];
+
+const REC=[
+['Huevos revueltos con espinaca','desayuno','salado','10 min',['2 huevos','1 taza de espinaca','1 tostada integral','1 cdita de aceite de oliva'],'Saltear la espinaca en el aceite, sumar los huevos batidos y revolver a fuego bajo. Servir con la tostada.'],
+['Omelette de tomate y queso','desayuno','salado','10 min',['2 huevos','1 tomate','30 g de queso fresco','Orégano'],'Batir los huevos, volcarlos en una sartén caliente, agregar el tomate y el queso, doblar y servir.'],
+['Tostadas con palta y huevo','desayuno','salado','10 min',['2 tostadas integrales','1/2 palta','1 huevo','1 tomate'],'Pisar la palta sobre las tostadas, sumar rodajas de tomate y el huevo a la plancha o duro.'],
+['Tostadas con queso untable y tomate','desayuno','salado','5 min',['2 tostadas integrales','2 cdas de queso untable light','1 tomate','Orégano'],'Untar las tostadas, cubrir con tomate en rodajas y condimentar con orégano.'],
+['Tostadas con hummus y tomate','desayuno','salado','5 min',['2 tostadas integrales','3 cdas de hummus','1 tomate','1 cda de semillas de sésamo'],'Untar el hummus, sumar el tomate y espolvorear con sésamo.'],
+['Yogur con avena y frutos rojos','desayuno','dulce','5 min',['1 pote de yogur natural sin azúcar','3 cdas de avena','1/2 taza de frutos rojos','5 nueces'],'Mezclar todo en un bowl. Si hace falta, endulzar con canela.'],
+['Avena remojada con chía y manzana','desayuno','dulce','5 min + noche',['4 cdas de avena','1 cda de semillas de chía','1 taza de leche','1 manzana','Canela'],'Mezclar la avena, la chía y la leche en un frasco y dejar en la heladera toda la noche. Sumar la manzana rallada y canela.'],
+['Panqueques de avena y banana','desayuno','dulce','15 min',['1 huevo','1/2 banana','3 cdas de avena','Canela'],'Licuar todo, cocinar en una sartén antiadherente de a poco y dar vuelta cuando se formen burbujas.'],
+['Porridge de avena con pera','desayuno','dulce','10 min',['4 cdas de avena','1 taza de leche','1/2 pera','1 cda de semillas de chía','Canela'],'Cocinar la avena con la leche 5 minutos revolviendo. Servir con la pera en cubos, la chía y canela.'],
+['Tostada con manteca de maní y banana','desayuno','dulce','5 min',['1 tostada integral','1 cda de manteca de maní','1/2 banana','1 vaso de leche'],'Untar la tostada, cubrir con rodajas de banana y acompañar con el vaso de leche.'],
+['Ensalada de lentejas y huevo','almuerzo','','15 min',['1 taza de lentejas cocidas','1 tomate','1 pepino','1 huevo duro','1 cda de aceite de oliva','Limón'],'Cortar todo en cubos, mezclar con las lentejas y condimentar con aceite, limón y sal.'],
+['Pollo al horno con calabaza y brócoli','almuerzo','','40 min',['1 pata muslo de pollo sin piel','1 taza de calabaza','1 taza de brócoli','1 cda de aceite de oliva','Pimentón'],'Acomodar todo en una fuente, condimentar y hornear 35 minutos a 200 °C.'],
+['Bowl de arroz integral, atún y palta','almuerzo','','15 min',['1/2 taza de arroz integral cocido','1 lata de atún al natural','1/2 palta','1 zanahoria','1 cda de semillas de sésamo'],'Armar el bowl con el arroz de base y sumar el atún, la palta en láminas, la zanahoria rallada y el sésamo.'],
+['Tarta sin masa de zapallitos','almuerzo','','35 min',['3 zapallitos','1 cebolla','3 huevos','50 g de queso fresco','1 cda de queso rallado'],'Rehogar la cebolla y los zapallitos, mezclar con los huevos y el queso, volcar en un molde aceitado y hornear 25 minutos.'],
+['Garbanzos salteados con verduras','almuerzo','','15 min',['1 taza de garbanzos cocidos','1 morrón','1 cebolla','1 taza de espinaca','Comino','1 cda de aceite de oliva'],'Saltear la cebolla y el morrón, sumar los garbanzos y el comino, y terminar con la espinaca hasta que se marchite.'],
+['Ensalada completa de pollo','almuerzo','','15 min',['1 pechuga de pollo a la plancha','2 tazas de hojas verdes','1 tomate','1 zanahoria','1 cda de aceite de oliva','Limón'],'Cortar el pollo en tiras y mezclar con las verduras. Condimentar con aceite, limón y sal.'],
+['Bife a la plancha con ensalada','almuerzo','','20 min',['150 g de bife de cuadril o nalga','1 papa chica','1 tomate','2 tazas de lechuga','1/2 cebolla'],'Hornear la papa en rodajas, cocinar el bife a la plancha y servir con la ensalada.'],
+['Merluza al papillote','cena','','25 min',['1 filet de merluza','1 zanahoria','1 zapallito','1/2 cebolla','Limón'],'Colocar las verduras en juliana y el pescado sobre papel aluminio, condimentar, cerrar y hornear 20 minutos.'],
+['Wok de carne y vegetales','cena','','20 min',['150 g de carne magra (nalga o peceto)','1 morrón','1 taza de brócoli','1 zanahoria','1 cda de salsa de soja reducida en sodio'],'Saltear la carne en tiras a fuego fuerte, sumar las verduras y la salsa de soja. Servir al instante.'],
+['Sopa crema de calabaza','cena','','30 min',['2 tazas de calabaza','1 cebolla','1 papa chica','2 cdas de semillas de girasol','2 cdas de queso untable light (opcional)'],'Hervir las verduras, procesarlas con un poco del caldo y servir con las semillas tostadas.'],
+['Hamburguesas de lentejas','cena','','30 min',['1 taza de lentejas cocidas','1 huevo','3 cdas de avena','1/2 cebolla','1 zanahoria','2 tazas de hojas verdes'],'Pisar las lentejas, mezclar con el resto, formar medallones y cocinarlos en sartén o al horno. Acompañar con ensalada.'],
+['Revuelto de zapallitos','cena','','15 min',['2 zapallitos','1 cebolla','2 huevos','1 cdita de aceite de oliva'],'Rehogar la cebolla y los zapallitos en cubos, sumar los huevos y revolver hasta que se cocinen.'],
+['Pollo al limón con arroz integral','cena','','25 min',['1 pechuga de pollo','1/2 taza de arroz integral cocido','2 zapallitos','Limón','1 cdita de aceite de oliva'],'Dorar el pollo en cubos, sumar los zapallitos y el jugo de limón, y servir con el arroz.'],
+['Albóndigas al horno con salsa de tomate','cena','','35 min',['150 g de carne picada magra','1 huevo','1 taza de salsa de tomate natural','2 tazas de hojas verdes'],'Mezclar la carne con el huevo, formar albóndigas, hornear 15 minutos, cubrir con la salsa y hornear 10 minutos más.'],
+['Guiso liviano de lentejas','cena','','40 min',['1 taza de lentejas','1 taza de calabaza','1 zanahoria','1 cebolla','1 morrón','Pimentón'],'Rehogar las verduras, sumar las lentejas y agua, y cocinar 30 minutos a fuego bajo.']];
+
+const BAT=[
+['Verde clásico',['1 taza de espinaca','1/2 manzana verde','1/2 pepino','Jugo de 1/2 limón','1 trocito de jengibre','1 vaso de agua']],
+['Frutos rojos y yogur',['1/2 taza de frutos rojos','1 pote de yogur natural','1 cda de semillas de chía','Hielo']],
+['Kiwi y espinaca',['1 kiwi','1 taza de espinaca','1/2 manzana verde','1 vaso de agua']],
+['Ananá y menta',['2 rodajas de ananá','Hojas de menta','1/2 pepino','1 vaso de agua con hielo']],
+['Zanahoria, naranja y jengibre',['1 zanahoria','1 naranja pelada','1 trocito de jengibre','1 vaso de agua']],
+['Pera y jengibre',['1 pera','1 trocito de jengibre','1 pote de yogur natural','1 vaso de agua']],
+['Durazno y avena',['1 durazno','2 cdas de avena','1 pote de yogur natural','Hielo']],
+['Cacao proteico',['PROT','1 vaso de leche','1 cda de cacao amargo','1/2 banana','1 cda de manteca de maní'],1],
+['Frutilla proteica',['PROT','6 frutillas','1 vaso de leche','1 cda de semillas de chía'],1],
+['Banana, avena y canela proteico',['PROT','1/2 banana','3 cdas de avena','1 vaso de leche','Canela'],1],
+['Café proteico',['PROT','1 taza de café frío','1/2 vaso de leche','Canela','Hielo'],1],
+['Vainilla y frutos rojos proteico',['PROT','1/2 taza de frutos rojos','1 vaso de leche','Esencia de vainilla'],1],
+['Palta y cacao proteico',['PROT','1/4 de palta','1 cda de cacao amargo','1 vaso de leche'],1]];
+
+const POS=[
+['Manzana asada con canela',['1 manzana','Canela','2 nueces'],'Hornear la manzana 25 minutos a 180 °C y espolvorear con canela y nueces picadas.'],
+['Mousse de yogur y cacao',['1 pote de yogur natural','1 cda de cacao amargo','Edulcorante a gusto'],'Batir hasta que quede cremoso y enfriar 30 minutos.'],
+['Trufas de dátil y cacao',['6 dátiles','2 cdas de cacao amargo','3 cdas de avena','Coco rallado'],'Procesar todo, formar bolitas y pasarlas por coco. Una o dos por porción.'],
+['Pudding de chía',['3 cdas de semillas de chía','1 vaso de leche','Esencia de vainilla','Frutos rojos'],'Mezclar y dejar en la heladera 4 horas. Servir con frutos rojos.'],
+['Helado de banana',['1 banana congelada en rodajas','1 cdita de cacao amargo'],'Procesar la banana congelada hasta que quede cremosa y sumar el cacao.'],
+['Peras al horno con nueces',['1 pera','3 nueces','Canela'],'Cortar la pera a la mitad, rellenar con nueces y hornear 20 minutos.'],
+['Compota de frutos rojos con yogur',['1 taza de frutos rojos','1 pote de yogur natural'],'Cocinar los frutos rojos 5 minutos con un chorrito de agua y servir sobre el yogur.'],
+['Galletas de avena y banana',['1 banana madura','1 taza de avena','Canela','Pasas de uva'],'Pisar la banana, mezclar con la avena, formar galletas y hornear 15 minutos.'],
+['Budín de avena en taza',['1 huevo','3 cdas de avena','1 cda de cacao amargo','1/2 cdita de polvo de hornear','Edulcorante'],'Mezclar en una taza y cocinar 90 segundos en el microondas.'],
+['Frutillas con chocolate 70%',['10 frutillas','20 g de chocolate 70% cacao'],'Derretir el chocolate a baño maría y bañar las frutillas.'],
+['Gelatina con fruta y yogur',['1 sobre de gelatina sin azúcar','1/2 taza de fruta picada','1 pote de yogur natural'],'Preparar la gelatina, sumar la fruta, enfriar y servir con yogur.'],
+['Crema de palta y cacao',['1/2 palta','1 cda de cacao amargo','2 cdas de leche','Edulcorante'],'Procesar hasta que quede liso y enfriar.']];
+
+const TIPS=[
+['Ritmo seguro','Bajar entre 0,5 y 1 kg por semana es lo sostenible. Lo que baja más rápido al principio suele ser agua, y vuelve.'],
+['Proteína en cada comida','Unos 25 a 30 g por comida (2 huevos y un yogur, o una porción de carne) te dan saciedad y cuidan tu músculo.'],
+['Fibra','Verduras, legumbres, avena y fruta entera hacen que la glucosa suba más despacio y te mantienen satisfecha.'],
+['Caminar después de comer','Una caminata corta después de comer ayuda a que los músculos usen la glucosa de la sangre.'],
+['Fuerza después de los 40','Con la perimenopausia se pierde músculo más rápido. Entrenar fuerza 2 o 3 veces por semana es lo que más ayuda a largo plazo.'],
+['El peso fluctúa','Puede variar 1 o 2 kg de un día a otro por agua, sal o el ciclo. Mirá el promedio semanal y la cintura.'],
+['Sueño y estrés','Dormir poco y el estrés alto aumentan el apetito y empeoran la glucosa. Son parte del plan, no un detalle.'],
+['Nada de ayunos extremos','Comer muy poco hace perder músculo y termina en atracones. Tu piso es el que te muestra la sección Mi meta.'],
+['La “insulina” no es un secreto','Mejorar la sensibilidad a la insulina se logra con lo mismo de siempre: menos azúcar y ultraprocesados, más fibra, movimiento y sueño.'],
+['Pedí análisis','Glucemia en ayunas y hemoglobina glicosilada (HbA1c) te dicen cómo está tu glucosa de verdad. Repetilos con tu médico.']];
+
+/* ---------- Hoy ---------- */
+let st=S('state')||{start:new Date().toISOString().slice(0,10),done:{},water:{}};
+const save=()=>W('state',st);
+const today=()=>{const d=Math.floor((Date.now()-new Date(st.start+'T00:00').getTime())/864e5)+1;return Math.min(21,Math.max(1,d))};
+let sel=today();
+const HABI=[['pasos','10.000 pasos en el día',1],['fuerza','Hacer el bloque de movimiento completo',1]];
+const habsFor=d=>[...HAB,...($('mode').value=='i'?HABI:[])].filter(h=>d>=h[2]);
+const pct=d=>{const h=habsFor(d),x=st.done[d]||[];return h.length?Math.round(100*h.filter(k=>x.includes(k[0])).length/h.length):0};
+function renderDay(){
+ $('days').innerHTML=Array.from({length:21},(_,i)=>{const d=i+1,p=pct(d);return `<button class="day${p==100?' done':''}${d==sel?' sel':''}" data-d="${d}" aria-label="Día ${d}, ${p}%">${d}<small>${d==today()?'Hoy':p?p+'%':''}</small></button>`}).join('');
+ const f=D[sel-1];$('dTitle').textContent='Día '+sel+(sel==today()?' · Hoy':'');$('dWeek').textContent=WK[Math.floor((sel-1)/7)];
+ $('fTitle').textContent=f[0];$('fTip').textContent=f[1];$('fMove').textContent=f[2];
+ const x=st.done[sel]||[];
+ $('dChecks').innerHTML=habsFor(sel).map(h=>`<label class="check"><input type="checkbox" data-h="${h[0]}"${x.includes(h[0])?' checked':''}><span>${h[1]}${h[2]==sel&&sel>1?' <span class="tag">Nuevo</span>':''}</span></label>`).join('');
+ const p=pct(sel);$('dBar').style.width=p+'%';$('dPct').textContent=p==100?'¡Día completo!':p+'% de tus hábitos';
+ const w=st.water[sel]||0;$('water').innerHTML=Array.from({length:8},(_,i)=>`<button class="${i<w?'f':''}" data-w="${i+1}" aria-label="${i+1} vasos">${i+1}</button>`).join('');
+ const pick=(t,o)=>{const a=mine(t);return a.length?a[(sel+o)%a.length].n:'Sin opciones con tus gustos'};
+ const m=[['Desayuno',pick('desayuno',0)],['Almuerzo',pick('almuerzo',1)]];if(+G.com>=4)m.push(['Merienda',pick('batido',0)]);m.push(['Cena',pick('cena',2)]);if(+G.com>=5)m.push(['Postre',pick('postre',0)]);
+ $('menu').innerHTML=m.map(([a,b])=>`<p style="margin:6px 0"><b>${a}:</b> ${esc(b)}</p>`).join('')+'<p class="small mut" style="margin-top:10px">Armado según tus gustos. <a href="#gustos" style="color:var(--g)">Cambiarlos</a></p>';
+}
+$('days').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(b){sel=+b.dataset.d;renderDay()}});
+$('dChecks').addEventListener('change',e=>{const h=e.target.dataset.h;let x=st.done[sel]||[];x=e.target.checked?[...x,h]:x.filter(k=>k!=h);st.done[sel]=x;if(h=='agua'&&e.target.checked)st.water[sel]=8;save();renderDay()});
+$('water').addEventListener('click',e=>{const b=e.target.closest('[data-w]');if(!b)return;const n=+b.dataset.w;st.water[sel]=st.water[sel]==n?n-1:n;let x=st.done[sel]||[];x=x.filter(k=>k!='agua');if(st.water[sel]>=8)x.push('agua');st.done[sel]=x;save();renderDay()});
+
+/* ---------- Perfil ---------- */
+const pfIds=['sx','age','ht','wt','act','mode'];const pv=S('perfil');if(pv)pfIds.forEach(k=>{if(pv[k]!=null)$(k).value=pv[k]});
+const fmt=(n,d=0)=>n.toLocaleString('es-AR',{maximumFractionDigits:d,minimumFractionDigits:d});
+function calc(){
+ const v=Object.fromEntries(pfIds.map(k=>[k,$(k).value]));W('perfil',v);
+ const a=+v.age,h=+v.ht,w=+v.wt,f=+v.act;if(!(a&&h&&w)){$('stats').innerHTML='';return}
+ const bmr=10*w+6.25*h-5*a+(v.sx=='m'?5:-161),tdee=bmr*f,floor=v.sx=='m'?1500:1200;
+ const imc=w/((h/100)**2),I=v.mode=='i'&&imc>=23;
+ const target=Math.max(floor,Math.round(tdee*(I?0.7:0.8)/10)*10),extra=I?300:0,def=tdee+extra-target;
+ const fat=Math.min(def*21/7700,w*0.01*3);
+ const wLo=imc<25?0.5:imc<30?1:1.5,wHi=imc<25?1:imc<30?2:3;
+ const sLo=fat*0.85+wLo,sHi=fat+wHi;
+ const prot=Math.round(Math.min(w,25*(h/100)**2)*(I?1.6:1.2));
+ $('stats').innerHTML=[['IMC',fmt(imc,1),imc<18.5?'Bajo peso: no te conviene bajar':imc<25?'Rango saludable':imc<30?'Sobrepeso':'Obesidad'],['Gasto diario',fmt(tdee)+' kcal',I?'+ unas 300 kcal con 10.000 pasos':'Lo que quemás hoy'],['Tu meta diaria',fmt(target)+' kcal',(I?'Déficit intenso':'Déficit moderado')+', nunca menos de '+fmt(floor)],['Proteína',prot+' g/día',I?'Alta, para no perder músculo':'Repartida en 3 o 4 comidas'],['En la balanza, 21 días',fmt(sLo,1)+' a '+fmt(sHi,1)+' kg','Grasa + líquido retenido'],['De eso, grasa',fmt(fat,1)+' kg','Lo que no vuelve si mantenés los hábitos']].map(([l,n,s])=>`<div class="card"><div class="mut small">${l}</div><div class="big" style="font-size:clamp(26px,4vw,34px)">${n}</div><div class="small mut">${s}</div></div>`).join('');
+ $('cmp').innerHTML=imc<18.5?'<h3>Tu peso ya es bajo</h3><p>Con tu IMC no es recomendable buscar bajar de peso. Usá los hábitos y recetas para comer mejor, y consultá con un profesional.</p>':
+ (v.mode=='i'&&!I?'<h3>Ritmo intenso no disponible</h3><p>Con un IMC menor a 23 un déficit grande te hace perder más músculo que grasa, así que la app usa el ritmo moderado.</p>':'');
+ $('cmp').style.display=$('cmp').innerHTML?'':'none';
+ renderDay();
+}
+$('pf').addEventListener('input',calc);$('pf').addEventListener('submit',e=>e.preventDefault());
+
+/* ---------- Gustos ---------- */
+const GDEF={p:['pollo','carne','pescado','huevo','legumbres','lacteos'],r:[],des:'ambos',bat:'ambos',polvo:'no',d:[],com:'4'};
+let G=Object.assign({},GDEF,S('gustos')||{});
+const STEPS=[
+['¿Qué proteínas comés?','Elegí todas las que te gustan. Las recetas con las que no elijas no van a aparecer.','p','multi',[['pollo','Pollo'],['carne','Carne vacuna'],['pescado','Pescado y atún'],['huevo','Huevo'],['legumbres','Legumbres'],['lacteos','Lácteos (leche, yogur, queso)']]],
+['¿Tenés alguna restricción?','Adaptamos los ingredientes para que puedas seguir usando las recetas.','r','multi',[['gluten','Sin gluten (sin TACC)'],['nueces','Sin frutos secos ni maní']]],
+['¿Cómo te gusta el desayuno?','Armamos tus desayunos según tu preferencia.','des','one',[['dulce','Dulce'],['salado','Salado'],['ambos','Me gustan los dos']]],
+['¿Qué batidos preferís?','Los proteicos te dejan más satisfecha y ayudan a cuidar el músculo.','bat','one',[['prot','Proteicos'],['frut','Frutales y livianos'],['ambos','Los dos']]],
+['¿Usás proteína en polvo?','Si no usás, la reemplazamos por yogur griego o tofu.','polvo','one',[['si','Sí, uso'],['no','No uso']]],
+['¿Hay algo que no te guste?','Sacamos las recetas que lo lleven.','d','multi',[['cebolla','Cebolla'],['calabaza','Calabaza'],['brocoli','Brócoli'],['zapallito','Zapallitos'],['espinaca','Espinaca'],['palta','Palta'],['morron','Morrón'],['pepino','Pepino'],['banana','Banana'],['coco','Coco']]],
+['¿Cuántas comidas hacés por día?','Así armamos tu menú diario.','com','one',[['3','3: desayuno, almuerzo y cena'],['4','4: con merienda'],['5','5: con merienda y postre']]]];
+const DIS={cebolla:/cebolla/,calabaza:/calabaza/,brocoli:/brócoli/,zapallito:/zapallito/,espinaca:/espinaca/,palta:/palta/,morron:/morrón/,pepino:/pepino/,banana:/banana/,coco:/coco/};
+const PK={pollo:/pollo|pechuga/,carne:/carne|bife/,pescado:/merluza|atún|pescado/,huevo:/huevo/,legumbres:/lenteja|garbanzo|hummus/};
+let step=0;
+function renderG(){
+ const [q,h,k,ty,opts]=STEPS[step],val=G[k];
+ $('gStep').textContent='Paso '+(step+1)+' de '+STEPS.length;
+ $('gDots').innerHTML=STEPS.map((_,i)=>`<i class="${i<=step?'on':''}"></i>`).join('');
+ $('gQ').textContent=q;$('gH').textContent=h;
+ $('gO').innerHTML=opts.map(([v,t])=>`<button type="button" class="chip" aria-pressed="${ty=='multi'?val.includes(v):val==v}" data-v="${v}">${(ty=='multi'?val.includes(v):val==v)?'✓ ':''}${t}</button>`).join('');
+ $('gPrev').style.visibility=step?'visible':'hidden';
+ $('gNext').textContent=step==STEPS.length-1?'Armar mi plan':'Siguiente';
+}
+$('gO').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;const [,,k,ty]=STEPS[step],v=b.dataset.v;
+ if(ty=='multi')G[k]=G[k].includes(v)?G[k].filter(x=>x!=v):[...G[k],v];else G[k]=v;W('gustos',G);renderG();renderLists();renderDay()});
+$('gPrev').addEventListener('click',()=>{if(step){step--;renderG()}});
+$('gNext').addEventListener('click',()=>{if(step<STEPS.length-1){step++;renderG()}else{W('gustos',G);W('gok',1);step=0;renderG();location.hash='#perfil'}});
+
+/* ---------- Recetas adaptadas ---------- */
+const protTxt=()=>G.polvo=='si'?'1 medida de proteína en polvo (25 g)':G.p.includes('lacteos')?'1 pote de yogur griego natural':'100 g de tofu sedoso';
+function adapt(r){
+ let i=r.i.map(x=>x=='PROT'?protTxt():x),n=r.n,p=r.p||'';
+ if(!G.p.includes('lacteos')){i=i.filter(x=>!(/queso/.test(x)&&/opcional/.test(x))).map(x=>x.replace(/yogur (griego )?natural( sin azúcar)?/,'yogur vegetal sin azúcar').replace(/\bleche\b/,'bebida de almendras o soja'));p=p.replace(/con la leche/,'con la bebida vegetal').replace(/y la leche/,'y la bebida vegetal').replace(/vaso de leche/,'vaso de bebida vegetal')}
+ if(G.r.includes('gluten')){const f=x=>x.replace(/tostadas integrales/,'tostadas de pan sin TACC').replace(/tostada integral/,'tostada de pan sin TACC').replace(/avena/,'avena sin TACC').replace(/salsa de soja/,'salsa de soja sin TACC').replace(/polvo de hornear/,'polvo de hornear sin TACC');i=i.map(f)}
+ if(G.r.includes('nueces')){i=i.map(x=>x.replace(/^\d+ nueces/,'1 cda de semillas de girasol').replace(/manteca de maní/,'semillas de zapallo'));n=n.replace(/con nueces/,'con semillas').replace(/manteca de maní/,'semillas');p=p.replace(/nueces( picadas)?/g,'semillas de girasol')}
+ return {...r,n,i,p};
+}
+function fits(r){
+ const raw=r.i.join(' ').toLowerCase();
+ for(const k in PK)if(PK[k].test(raw)&&!G.p.includes(k))return false;
+ if(!G.p.includes('lacteos')&&r.i.some(x=>/queso/.test(x)&&!/opcional/.test(x)))return false;
+ for(const d of G.d)if(DIS[d].test(raw))return false;
+ if(r.t=='desayuno'&&G.des!='ambos'&&r.s!=G.des)return false;
+ if(r.t=='batido'&&G.bat!='ambos'&&(G.bat=='prot')!=!!r.pr)return false;
+ return true;
+}
+const allR=[...REC.map((r,j)=>({id:'r'+j,n:r[0],t:r[1],s:r[2],m:r[3],i:r[4],p:r[5],k:'r'})),...BAT.map((b,j)=>({id:'b'+j,n:b[0],t:'batido',i:b[1],pr:b[2],k:'b'})),...POS.map((p,j)=>({id:'p'+j,n:p[0],t:'postre',i:p[1],p:p[2],k:'p'}))];
+const mine=t=>allR.filter(r=>r.t==t&&fits(r)).map(adapt);
+const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+
+let cart=S('cart')||[];if(cart.some(x=>!/^[rbp]\d+$/.test(x)))cart=[];
+const card=r=>`<article class="card"><span class="tag">${cap(r.t)}</span>${r.s?`<span class="tag">${cap(r.s)}</span>`:''}${r.pr?'<span class="tag">Proteico</span>':''}${r.m?`<span class="tag">${esc(r.m)}</span>`:''}<h3 style="margin-top:10px">${esc(r.n)}</h3><ul>${r.i.map(x=>`<li>${esc(cap(x))}</li>`).join('')}</ul><p class="small">${esc(r.p||'Licuar todo hasta que quede liso.')}</p><button class="${cart.includes(r.id)?'':'ghost'}" data-c="${r.id}">${cart.includes(r.id)?'En la lista ✓':'Agregar a compras'}</button></article>`;
+let rFilter='todas',bFilter='todos',showAll=false;
+const list=(k,f)=>allR.filter(r=>r.k==k&&(showAll||fits(r))&&f(r)).map(adapt);
+const empty='<p class="mut">No hay recetas que coincidan con tus gustos en esta categoría. Podés ajustarlos en la pestaña Gustos.</p>';
+function renderLists(){
+ $('rf').innerHTML=[['todas','Todas'],['desayuno','Desayunos'],['almuerzo','Almuerzos'],['cena','Cenas']].map(([t,l])=>`<button aria-pressed="${t==rFilter}" data-f="${t}">${l}</button>`).join('')+`<button aria-pressed="${showAll}" data-all="1">Incluir las que no coinciden con mis gustos</button>`;
+ const rl=list('r',r=>rFilter=='todas'||r.t==rFilter);$('rCount').textContent=showAll?'Mostrando todas las recetas.':rl.length+' recetas elegidas según tus gustos.';
+ $('rl').innerHTML=rl.length?rl.map(card).join(''):empty;
+ $('bf').innerHTML=[['todos','Todos'],['prot','Proteicos'],['frut','Frutales']].map(([t,l])=>`<button aria-pressed="${t==bFilter}" data-bf="${t}">${l}</button>`).join('');
+ const bl=list('b',r=>bFilter=='todos'||(bFilter=='prot')==!!r.pr);$('bl').innerHTML=bl.length?bl.map(card).join(''):empty;
+ const pl=list('p',()=>1);$('pl').innerHTML=pl.length?pl.map(card).join(''):empty;
+ const s=allR.filter(r=>cart.includes(r.id)).map(adapt);$('cEmpty').style.display=s.length?'none':'';
+ $('cSel').innerHTML=s.length?s.map(r=>`<p style="margin:6px 0">${esc(r.n)}</p>`).join(''):'<p class="mut">Ninguna todavía.</p>';
+ const key=x=>x.replace(/^[\d/ ]+(cdas?|cditas?|tazas?|g|potes?|vasos?|medida)?\s*(de\s)?/,'').toLowerCase();
+ const ing=[...new Set(s.flatMap(r=>r.i.map(cap)))].sort((a,b)=>key(a).localeCompare(key(b)));
+ const got=S('got')||[];
+ $('cList').innerHTML=ing.length?ing.map(x=>`<label class="check"><input type="checkbox" data-g="${esc(x)}"${got.includes(x)?' checked':''}><span>${esc(x)}</span></label>`).join(''):'<p class="mut">Tu lista aparece acá.</p>';
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(b){const n=b.dataset.c;cart=cart.includes(n)?cart.filter(x=>x!=n):[...cart,n];W('cart',cart);renderLists()}
+ const f=e.target.closest('[data-f]');if(f){rFilter=f.dataset.f;renderLists()}
+ const bf=e.target.closest('[data-bf]');if(bf){bFilter=bf.dataset.bf;renderLists()}
+ if(e.target.closest('[data-all]')){showAll=!showAll;renderLists()}});
+$('cList').addEventListener('change',e=>{let g=S('got')||[];const x=e.target.dataset.g;g=e.target.checked?[...g,x]:g.filter(y=>y!=x);W('got',g)});
+$('cClr').addEventListener('click',()=>{cart=[];W('cart',cart);W('got',[]);renderLists()});
+$('cCopy').addEventListener('click',async()=>{const t=[...$('cList').querySelectorAll('[data-g]')].map(i=>'- '+i.dataset.g).join('\n');try{await navigator.clipboard.writeText('Lista de compras\n'+t);$('cCopy').textContent='¡Copiada!'}catch(e){$('cCopy').textContent='No se pudo copiar'}setTimeout(()=>$('cCopy').textContent='Copiar lista',1800)});
+
+/* ---------- Progreso ---------- */
+let log=S('log')||[];
+$('ld').value=new Date().toISOString().slice(0,10);
+$('lf').addEventListener('submit',e=>{e.preventDefault();const d=$('ld').value,w=parseFloat($('lw').value),c=parseFloat($('lc').value);if(!d||!(w||c))return;
+ log=log.filter(x=>x.d!=d);log.push({d,w:w||null,c:c||null});log.sort((a,b)=>a.d.localeCompare(b.d));W('log',log);$('lw').value='';$('lc').value='';renderLog()});
+$('lt').addEventListener('click',e=>{const b=e.target.closest('[data-x]');if(b){log=log.filter(x=>x.d!=b.dataset.x);W('log',log);renderLog()}});
+const dshort=d=>{const [y,m,dd]=d.split('-');return dd+'/'+m};
+function renderLog(){
+ $('lt').innerHTML=log.length?[...log].reverse().map(x=>`<tr><td>${esc(dshort(x.d))}</td><td class="n">${x.w?fmt(x.w,1)+' kg':'–'}</td><td class="n">${x.c?fmt(x.c,1)+' cm':'–'}</td><td class="n"><button class="ghost" style="min-height:36px;padding:4px 10px" data-x="${esc(x.d)}" aria-label="Borrar">Borrar</button></td></tr>`).join(''):'<tr><td colspan="4" class="mut">Cargá tu primer registro para ver tu evolución.</td></tr>';
+ const ws=log.filter(x=>x.w),cs=log.filter(x=>x.c);
+ const dif=(a,k,u)=>a.length>1?(a[a.length-1][k]-a[0][k]<=0?'':'+')+fmt(a[a.length-1][k]-a[0][k],1)+' '+u:'–';
+ const days=Object.keys(st.done).filter(d=>pct(+d)==100).length;
+ $('pst').innerHTML=[['Peso actual',ws.length?fmt(ws[ws.length-1].w,1)+' kg':'–'],['Cambio de peso',dif(ws,'w','kg')],['Cambio de cintura',dif(cs,'c','cm')],['Días completos',days+' de 21']].map(([l,n])=>`<div class="card"><div class="mut small">${l}</div><div class="big" style="font-size:clamp(26px,4vw,34px)">${n}</div></div>`).join('');
+ drawChart();
+}
+const s=$('ch');
+function drawChart(){
+ const Wd=s.clientWidth,H=s.clientHeight;if(!Wd)return;const ws=log.filter(x=>x.w);
+ if(ws.length<2){s.innerHTML=`<text x="${Wd/2}" y="${H/2}" text-anchor="middle" fill="currentColor" opacity=".6" font-size="15">Con dos registros de peso aparece tu gráfico</text>`;return}
+ const p={l:44,r:16,t:16,b:30},t0=new Date(ws[0].d).getTime(),t1=new Date(ws[ws.length-1].d).getTime()||t0+1;
+ let lo=Math.min(...ws.map(x=>x.w)),hi=Math.max(...ws.map(x=>x.w));if(hi-lo<2){lo-=1;hi+=1}
+ const X=d=>p.l+(new Date(d).getTime()-t0)/(t1-t0||1)*(Wd-p.l-p.r),Y=v=>p.t+(hi-v)/(hi-lo)*(H-p.t-p.b);
+ const ticks=Array.from({length:4},(_,i)=>lo+(hi-lo)*i/3);
+ const pts=ws.map(x=>X(x.d)+','+Y(x.w)).join(' ');
+ s.innerHTML=ticks.map(v=>`<line x1="${p.l}" x2="${Wd-p.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="currentColor" opacity=".12"/><text x="${p.l-6}" y="${Y(v)+4}" text-anchor="end" font-size="12" fill="currentColor" opacity=".6">${fmt(v,1)}</text>`).join('')+
+ `<polyline points="${pts}" fill="none" stroke="#ff7a3d" stroke-width="3" stroke-linejoin="round"/>`+ws.map(x=>`<circle cx="${X(x.d)}" cy="${Y(x.w)}" r="4.5" fill="#ff7a3d"/>`).join('')+
+ (Wd>520?`<text x="${p.l}" y="${H-8}" font-size="12" fill="currentColor" opacity=".6">${dshort(ws[0].d)}</text><text x="${Wd-p.r}" y="${H-8}" text-anchor="end" font-size="12" fill="currentColor" opacity=".6">${dshort(ws[ws.length-1].d)}</text>`:'');
+}
+const ro=new ResizeObserver(drawChart);ro.observe(s);
+
+$('tl').innerHTML=TIPS.map(([a,b])=>`<div class="card"><h3>${a}</h3><p style="margin:0">${b}</p></div>`).join('');
+renderG();renderDay();calc();renderLists();renderLog();route();
+}
+</script>
+</body>
+</html>
